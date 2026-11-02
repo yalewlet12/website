@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="/">My Portfolio</a>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <img id="hero-avatar" class="hero-avatar" src="" alt="" hidden />
+    <h1 id="hero-title">Loading&hellip;</h1>
+    <p id="hero-subtitle"></p>
+    <div id="social-links" class="social-links"></div>
+  </section>
+
+  <section id="about" class="section"><h2>About</h2><p id="about-text"></p></section>
+  <section id="skills" class="section"><h2>Skills</h2><ul id="skills-list" class="skills-list"></ul></section>
+  <section id="experience" class="section"><h2>Experience</h2><div id="experience-list" class="timeline"></div></section>
+  <section id="education" class="section"><h2>Education</h2><div id="education-list" class="timeline"></div></section>
+  <section id="projects" class="section"><h2>Projects</h2><div id="projects-list" class="project-grid"><p class="empty">Loading&hellip;</p></div></section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p id="contact-text"></p>
+    <form id="contact-form" class="contact-form" novalidate>
+      <label for="c-name">Your name</label>
+      <input id="c-name" type="text" required />
+      <label for="c-email">Your email</label>
+      <input id="c-email" type="email" required />
+      <label for="c-message">Message</label>
+      <textarea id="c-message" rows="4" required></textarea>
+      <button type="submit" id="contact-submit">Send message</button>
+      <p id="contact-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <footer class="footer"><p>&copy; 2026 My Portfolio.</p></footer>
+
+  <script src="/js/projects.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

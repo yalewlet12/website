@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #151f32;
+      --border: #29364b;
+      --text: #edf2f7;
+      --muted: #9eacc0;
+      --accent: #38bdf8;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 Arial, sans-serif;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      padding: 24px 16px;
+      background: #10192a;
+      border-right: 1px solid var(--border);
+    }
+
+    .brand {
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-size: 21px;
+    }
+
+    .nav-button, .action {
+      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--text);
+      background: transparent;
+      text-align: left;
+    }
+
+    .nav-button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+    }
+
+    .nav-button:hover, .nav-button.active {
+      background: #1d2c42;
+      border-color: var(--border);
+    }
+
+    .sidebar-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    main { min-width: 0; padding: 28px; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 { margin: 0; font-size: 28px; }
+    h2 { margin-top: 0; font-size: 20px; }
+    h3 { margin: 0 0 8px; font-size: 17px; }
+    p { color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .action {
+      border-color: var(--border);
+      background: #1c2940;
+      text-align: center;
+    }
+
+    .primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: white;
+    }
+
+    .danger {
+      color: #fecdd3;
+      border-color: #713442;
+      background: #3a1c2a;
+    }
+
+    button:disabled { opacity: .55; cursor: wait; }
+
+    .panel, .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-number {
+      display: block;
+      margin-top: 10px;
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #d9e3f0;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      color: var(--text);
+      background: #0c1525;
+      border: 1px solid #3a4961;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .hint { margin: 6px 0 0; font-size: 13px; }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .project {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      background: #10192a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .project p { margin: 5px 0; overflow-wrap: anywhere; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .status { font-size: 12px; color: #86efac; }
+    .status.draft { color: #fcd34d; }
+
+    #notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    #notice.show { display: block; }
+    #notice.error { color: #fecdd3; border-color: #713442; }
+    #notice.success { color: #bbf7d0; border-color: #166534; }
+
+    .empty { padding: 20px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { margin-bottom: 14px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 5px; }
+      .nav-button { width: auto; margin: 0; }
+      .sidebar-bottom { margin-top: 12px; padding-top: 12px; }
+      main { padding: 18px; }
+      .stats, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h2 class="brand">Portfolio Admin</h2>
+
+    <nav class="nav" aria-label="Dashboard navigation">
+      <button class="nav-button active" data-page="overview">Overview</button>
+      <button class="nav-button" data-page="profile">Edit Profile</button>
+      <button class="nav-button" data-page="projects">Manage Projects</button>
+      <button class="nav-button" data-page="content">Additional Content</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="action" id="logoutButton">Log Out</button>
+      <p><a href="/" style="color:#38bdf8">View public website ↗</a></p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard Overview</h1>
+        <p id="welcome">Loading your portfolio...</p>
+      </div>
+
+      <div class="actions">
+        <button class="action" id="saveButton">Save Draft</button>
+        <button class="action primary" id="publishButton">Publish</button>
+      </div>
+    </header>
+
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <section class="page active" id="overviewPage">
+      <div class="stats">
+        <div class="stat">
+          Total projects
+          <span class="stat-number" id="totalProjects">—</span>
+        </div>
+        <div class="stat">
+          Published projects
+          <span class="stat-number" id="publishedProjects">—</span>
+        </div>
+        <div class="stat">
+          Draft projects
+          <span class="stat-number" id="draftProjects">—</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Welcome to your dashboard</h2>
+        <p>
+          Edit your profile, manage projects, and update your additional
+          portfolio content. Save drafts before publishing.
+        </p>
+        <div class="actions">
+          <button class="action primary" data-go="profile">Edit Profile</button>
+          <button class="action" data-go="projects">Manage Projects</button>
+          <button class="action" data-go="content">Additional Content</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="profilePage">
+      <div class="panel">
+        <h2>Profile Information</h2>
+        <p>These fields are saved as a draft until you publish.</p>
+
+        <form id="profileForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" maxlength="200" required>
+            </div>
+
+            <div class="field">
+              <label for="title">Professional title</label>
+              <input id="title" maxlength="200">
+            </div>
+
+            <div class="field full">
+              <label for="tagline">Tagline</label>
+              <input id="tagline" maxlength="500">
+            </div>
+
+            <div class="field full">
+              <label for="about">About you</label>
+              <textarea id="about" maxlength="10000"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="email">Contact email</label>
+              <input id="email" type="email" maxlength="254">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" maxlength="60">
+            </div>
+
+            <div class="field full">
+              <label for="location">Location</label>
+              <input id="location" maxlength="200">
+            </div>
+
+            <div class="field">
+              <label for="profileImage">Profile image URL</label>
+              <input id="profileImage" type="url" maxlength="2000"
+                     placeholder="https://...">
+            </div>
+
+            <div class="field">
+              <label for="resumeUrl">Resume URL</label>
+              <input id="resumeUrl" type="url" maxlength="2000"
+                     placeholder="https://...">
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="projectsPage">
+      <div class="panel">
+        <h2 id="projectFormTitle">Add a Project</h2>
+
+        <form id="projectForm">
+          <input id="projectId" type="hidden">
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="projectTitle">Project title *</label>
+              <input id="projectTitle" maxlength="200" required>
+            </div>
+
+            <div class="field full">
+              <label for="projectDescription">Description</label>
+              <textarea id="projectDescription" maxlength="10000"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="projectImage">Image URL</label>
+              <input id="projectImage" type="url" maxlength="2000"
+                     placeholder="https://...">
+            </div>
+
+            <div class="field full">
+              <label for="projectTechnologies">Technologies</label>
+              <input id="projectTechnologies" maxlength="2000"
+                     placeholder="HTML, CSS, JavaScript">
+              <p class="hint">Separate technologies with commas.</p>
+            </div>
+
+            <div class="field full">
+              <label for="projectUrl">Project link</label>
+              <input id="projectUrl" type="url" maxlength="2000"
+                     placeholder="https://...">
+            </div>
+
+            <div class="field">
+              <label for="projectPosition">Display order</label>
+              <input id="projectPosition" type="number" min="0" step="1" value="0">
+            </div>
+
+            <div class="field">
+              <label for="projectPublished">Publication</label>
+              <select id="projectPublished">
+                <option value="false">Draft — hidden publicly</option>
+                <option value="true">Published — visible publicly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:18px">
+            <button class="action primary" type="submit" id="projectSubmit">
+              Add Project
+            </button>
+            <button class="action" type="button" id="cancelEdit" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h2>Your Projects</h2>
+        <div class="project-list" id="projectList">
+          <p>Loading projects...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="contentPage">
+      <div class="panel">
+        <h2>Additional Portfolio Content</h2>
+        <p>
+          Update the information below using JSON format. Arrays use square
+          brackets [ ], and objects use curly brackets { }.
+          Click Save Draft when you finish.
+        </p>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="skillsJson">Skills</label>
+            <textarea id="skillsJson" spellcheck="false">[]</textarea>
+            <p class="hint">Example: ["HTML", "CSS", "JavaScript"]</p>
+          </div>
+
+          <div class="field full">
+            <label for="educationJson">Education</label>
+            <textarea id="educationJson" spellcheck="false">[]</textarea>
+            <p class="hint">Use an array of education entries.</p>
+          </div>
+
+          <div class="field full">
+            <label for="experienceJson">Work Experience</label>
+            <textarea id="experienceJson" spellcheck="false">[]</textarea>
+          </div>
+
+          <div class="field full">
+            <label for="certificationsJson">Certifications</label>
+            <textarea id="certificationsJson" spellcheck="false">[]</textarea>
+          </div>
+
+          <div class="field full">
+            <label for="servicesJson">Services</label>
+            <textarea id="servicesJson" spellcheck="false">[]</textarea>
+          </div>
+
+          <div class="field full">
+            <label for="testimonialsJson">Testimonials</label>
+            <textarea id="testimonialsJson" spellcheck="false">[]</textarea>
+          </div>
+
+          <div class="field full">
+            <label for="socialLinksJson">Social Links</label>
+            <textarea id="socialLinksJson" spellcheck="false">[]</textarea>
+            <p class="hint">
+              Example: [{"name":"GitHub","url":"https://github.com/yourname"}]
+            </p>
+          </div>
+
+          <div class="field full">
+            <label for="settingsJson">Website Settings</label>
+            <textarea id="settingsJson" spellcheck="false">{}</textarea>
+            <p class="hint">
+              Example: {"siteTitle":"My Portfolio","theme":"dark"}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  let portfolioContent = null;
+  let projects = [];
+
+  const contentFields = {
+    skillsJson: 'skills',
+    educationJson: 'education',
+    experienceJson: 'experience',
+    certificationsJson: 'certifications',
+    servicesJson: 'services',
+    testimonialsJson: 'testimonials',
+    socialLinksJson: 'socialLinks',
+    settingsJson: 'settings'
+  };
+
+  function showNotice(message, type = 'success') {
+    const notice = $('notice');
+    notice.textContent = message;
+    notice.className = `show ${type}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      credentials: 'same-origin',
+      ...options,
+      headers: {
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.headers || {})
+      }
+    });
+
+    if (response.status === 401) {
+      window.location.replace('/login.html');
+      throw new Error('Your session has expired. Please sign in again.');
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || 'The request failed.');
+    }
+
+    return data;
+  }
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.toggle('active', page.id === `${name}Page`);
+    });
+
+    document.querySelectorAll('.nav-button').forEach(button => {
+      button.classList.toggle('active', button.dataset.page === name);
+    });
+
+    const titles = {
+      overview: 'Dashboard Overview',
+      profile: 'Edit Profile',
+      projects: 'Manage Projects',
+      content: 'Additional Content'
+    };
+
+    $('pageTitle').textContent = titles[name] || 'Dashboard';
+  }
+
+  document.querySelectorAll('[data-page]').forEach(button => {
+    button.addEventListener('click', () => showPage(button.dataset.page));
+  });
+
+  document.querySelectorAll('[data-go]').forEach(button => {
+    button.addEventListener('click', () => showPage(button.dataset.go));
+  });
+
+  function loadProfileForm() {
+    const profile = portfolioContent.profile || {};
+    const contact = portfolioContent.contact || {};
+
+    $('name').value = profile.name || '';
+    $('title').value = profile.title || '';
+    $('tagline').value = profile.tagline || '';
+    $('about').value = profile.about || '';
+    $('email').value = contact.email || '';
+    $('phone').value = contact.phone || '';
+    $('location').value = contact.location || '';
+    $('profileImage').value = profile.profileImage || '';
+    $('resumeUrl').value = profile.resumeUrl || '';
+  }
+
+  function loadAdditionalContentForm() {
+    for (const [fieldId, contentKey] of Object.entries(contentFields)) {
+      const value = portfolioContent[contentKey];
+
+      $(fieldId).value = JSON.stringify(
+        value ?? (contentKey === 'settings' ? {} : []),
+        null,
+        2
+      );
+    }
+  }
+
+  function updateContentFromForm() {
+    if (!portfolioContent) {
+      throw new Error('Portfolio content has not loaded.');
+    }
+
+    portfolioContent.profile = portfolioContent.profile || {};
+    portfolioContent.contact = portfolioContent.contact || {};
+
+    Object.assign(portfolioContent.profile, {
+      name: $('name').value.trim(),
+      title: $('title').value.trim(),
+      tagline: $('tagline').value.trim(),
+      about: $('about').value.trim(),
+      profileImage: $('profileImage').value.trim(),
+      resumeUrl: $('resumeUrl').value.trim()
+    });
+
+    Object.assign(portfolioContent.contact, {
+      email: $('email').value.trim(),
+      phone: $('phone').value.trim(),
+      location: $('location').value.trim()
+    });
+  }
+
+  function updateAdditionalContentFromForm() {
+    for (const [fieldId, contentKey] of Object.entries(contentFields)) {
+      let parsed;
+
+      try {
+        parsed = JSON.parse($(fieldId).value);
+      } catch {
+        throw new Error(
+          `Invalid JSON in ${contentKey}. Check the brackets, quotes, and commas.`
+        );
+      }
+
+      if (contentKey === 'settings') {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('Website Settings must be a JSON object, such as {}.');
+        }
+      } else if (!Array.isArray(parsed)) {
+        throw new Error(`${contentKey} must be a JSON array, such as [].`);
+      }
+
+      portfolioContent[contentKey] = parsed;
+    }
+  }
+
+  async function saveDraft(showMessage = true) {
+    updateContentFromForm();
+    updateAdditionalContentFromForm();
+
+    await api('/api/admin/portfolio', {
+      method: 'PUT',
+      body: JSON.stringify({ content: portfolioContent })
+    });
+
+    if (showMessage) {
+      showNotice('Draft saved successfully.');
+    }
+  }
+
+  $('saveButton').addEventListener('click', async () => {
+    try {
+      $('saveButton').disabled = true;
+      await saveDraft();
+    } catch (error) {
+      showNotice(error.message, 'error');
+    } finally {
+      $('saveButton').disabled = false;
+    }
+  });
+
+  $('publishButton').addEventListener('click', async () => {
+    if (!confirm('Save your current changes and publish your portfolio?')) {
+      return;
+    }
+
+    try {
+      $('publishButton').disabled = true;
+      await saveDraft(false);
+
+      const result = await api('/api/admin/portfolio/publish', {
+        method: 'POST',
+        body: JSON.stringify({})
+      });
+
+      showNotice(result.message || 'Portfolio published successfully.');
+    } catch (error) {
+      showNotice(error.message, 'error');
+    } finally {
+      $('publishButton').disabled = false;
+    }
+  });
+
+  function updateStats() {
+    $('totalProjects').textContent = projects.length;
+    $('publishedProjects').textContent =
+      projects.filter(project => Number(project.published) === 1).length;
+    $('draftProjects').textContent =
+      projects.filter(project => Number(project.published) !== 1).length;
+  }
+
+  function renderProjects() {
+    const list = $('projectList');
+    list.replaceChildren();
+
+    if (!projects.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No projects yet. Add your first project above.';
+      list.appendChild(empty);
+      updateStats();
+      return;
+    }
+
+    projects.forEach(project => {
+      const card = document.createElement('article');
+      card.className = 'project';
+
+      const info = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = project.title;
+
+      const description = document.createElement('p');
+      description.textContent = project.description || 'No description provided.';
+
+      const status = document.createElement('span');
+      const published = Number(project.published) === 1;
+      status.className = `status ${published ? '' : 'draft'}`;
+      status.textContent = published ? 'Published' : 'Draft';
+
+      const tech = document.createElement('p');
+      tech.textContent = 'Technologies: ' +
+        (Array.isArray(project.technologies)
+          ? project.technologies.join(', ')
+          : '');
+
+      info.append(title, description, status, tech);
+
+      const actions = document.createElement('div');
+      actions.className = 'project-actions';
+
+      const edit = document.createElement('button');
+      edit.className = 'action';
+      edit.textContent = 'Edit';
+      edit.addEventListener('click', () => startEditProject(project));
+
+      const remove = document.createElement('button');
+      remove.className = 'action danger';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', () => deleteProject(project));
+
+      actions.append(edit, remove);
+      card.append(info, actions);
+      list.appendChild(card);
+    });
+
+    updateStats();
+  }
+
+  function resetProjectForm() {
+    $('projectForm').reset();
+    $('projectId').value = '';
+    $('projectPosition').value = '0';
+    $('projectFormTitle').textContent = 'Add a Project';
+    $('projectSubmit').textContent = 'Add Project';
+    $('cancelEdit').hidden = true;
+  }
+
+  function startEditProject(project) {
+    $('projectId').value = project.id;
+    $('projectTitle').value = project.title || '';
+    $('projectDescription').value = project.description || '';
+    $('projectImage').value = project.image || '';
+
+    $('projectTechnologies').value = Array.isArray(project.technologies)
+      ? project.technologies.join(', ')
+      : '';
+
+    $('projectUrl').value = project.project_url || '';
+    $('projectPosition').value = project.position ?? 0;
+    $('projectPublished').value =
+      Number(project.published) === 1 ? 'true' : 'false';
+
+    $('projectFormTitle').textContent = 'Edit Project';
+    $('projectSubmit').textContent = 'Save Project';
+    $('cancelEdit').hidden = false;
+
+    showPage('projects');
+    $('projectTitle').focus();
+  }
+
+  $('cancelEdit').addEventListener('click', resetProjectForm);
+
+  $('projectForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const id = $('projectId').value;
+    const position = Number($('projectPosition').value);
+
+    if (!Number.isInteger(position) || position < 0) {
+      showNotice('Display order must be a non-negative whole number.', 'error');
+      return;
+    }
+
+    const project = {
+      title: $('projectTitle').value.trim(),
+      description: $('projectDescription').value.trim(),
+      image: $('projectImage').value.trim(),
+      technologies: $('projectTechnologies').value
+        .split(',')
+        .map(item => item.trim())
+        .filter(Boolean),
+      project_url: $('projectUrl').value.trim(),
+      position,
+      published: $('projectPublished').value === 'true'
+    };
+
+    try {
+      $('projectSubmit').disabled = true;
+
+      const result = await api(
+        id
+          ? `/api/admin/projects/${encodeURIComponent(id)}`
+          : '/api/admin/projects',
+        {
+          method: id ? 'PUT' : 'POST',
+          body: JSON.stringify(project)
+        }
+      );
+
+      showNotice(result.message || 'Project saved.');
+      resetProjectForm();
+      await loadDashboard();
+    } catch (error) {
+      showNotice(error.message, 'error');
+    } finally {
+      $('projectSubmit').disabled = false;
+    }
+  });
+
+  async function deleteProject(project) {
+    if (!confirm(`Delete "${project.title}"? This cannot be undone.`)) {
+      return;
+    }
+
+    try {
+      const result = await api(
+        `/api/admin/projects/${encodeURIComponent(project.id)}`,
+        { method: 'DELETE' }
+      );
+
+      showNotice(result.message || 'Project deleted.');
+      await loadDashboard();
+    } catch (error) {
+      showNotice(error.message, 'error');
+    }
+  }
+
+  async function loadDashboard() {
+    const data = await api('/api/admin/dashboard');
+
+    portfolioContent = data.content || {};
+    portfolioContent.profile = portfolioContent.profile || {};
+    portfolioContent.contact = portfolioContent.contact || {};
+    projects = data.projects || [];
+
+    loadProfileForm();
+    loadAdditionalContentForm();
+    renderProjects();
+
+    const name = portfolioContent.profile.name;
+    $('welcome').textContent = name
+      ? `Welcome, ${name}. Save your changes as drafts until ready to publish.`
+      : 'Manage your portfolio content and projects.';
+  }
+
+  $('logoutButton').addEventListener('click', async () => {
+    if (!confirm('Are you sure you want to log out?')) return;
+
+    try {
+      await api('/api/admin/logout', {
+        method: 'POST',
+        body: JSON.stringify({})
+      });
+
+      window.location.replace('/login.html');
+    } catch (error) {
+      showNotice(error.message, 'error');
+    }
+  });
+
+  (async function init() {
+    try {
+      await loadDashboard();
+    } catch (error) {
+      showNotice(error.message, 'error');
+      $('welcome').textContent = 'Unable to load dashboard data.';
+    }
+  })();
+</script>
+</body>
+</html>

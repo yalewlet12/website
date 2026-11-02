@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Admin Dashboard</h1>
+    <button id="logout-btn" type="button">Logout</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Portfolio content (draft)</h2>
+      <textarea id="portfolio-json" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="save-draft-btn" type="button">Save draft</button>
+        <button id="publish-btn" type="button">Publish</button>
+      </div>
+      <p id="portfolio-status" class="status" role="status"></p>
+      <hr style="margin: 20px 0; border-color: #334155;" />
+      <h3>Upload Profile Photo</h3>
+      <input type="file" id="avatar-upload" accept="image/*" />
+      <p id="upload-status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Projects</h2>
+      <form id="project-form" class="project-form">
+        <input type="hidden" id="project-id" />
+        <label>Title<input id="project-title" type="text" required /></label>
+        <label>Description<textarea id="project-description" rows="2"></textarea></label>
+        <label>Image URL<input id="project-image" type="url" /></label>
+        <label>Technologies (comma-separated)<input id="project-technologies" type="text" /></label>
+        <label>Project URL<input id="project-url" type="url" /></label>
+        <label>Position<input id="project-position" type="number" value="0" /></label>
+        <label class="checkbox"><input id="project-published" type="checkbox" /> Published</label>
+        <div class="actions">
+          <button type="submit" id="project-submit-btn">Create project</button>
+          <button type="button" id="project-cancel-btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <h3>Existing projects</h3>
+      <ul id="project-list" class="project-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Contact messages</h2>
+      <p class="hint">Messages sent from the public contact form.</p>
+      <ul id="messages-list" class="messages-list"></ul>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
