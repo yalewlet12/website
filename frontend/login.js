@@ -1,13 +1,14 @@
+
 // frontend/login.js
-// Sends credentials as JSON to /api/admin/login, then redirects to /admin.
+// Handles admin login and redirects to the dashboard.
 
 (function () {
   const form = document.getElementById('login-form');
   const errorEl = document.getElementById('login-error');
   const btn = document.getElementById('login-btn');
 
-  function showError(msg) {
-    errorEl.textContent = msg;
+  function showError(message) {
+    errorEl.textContent = message;
     errorEl.hidden = false;
   }
 
@@ -16,8 +17,8 @@
     errorEl.hidden = true;
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
     clearError();
 
     const username = document.getElementById('username').value.trim();
@@ -29,30 +30,32 @@
     }
 
     btn.disabled = true;
-    btn.textContent = 'Signing in…';
+    btn.textContent = 'Signing in...';
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const response = await fetch('/api/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',           // critical: send/receive cookie
-        body: JSON.stringify({ username, password })
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+          username,
+          password
+        })
       });
 
-      if (res.ok) {
-        // Redirect to the dashboard.
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
         window.location.href = '/admin';
         return;
       }
 
-      let msg = 'Invalid username or password.';
-      try {
-        const data = await res.json();
-        if (data && data.error) msg = data.error;
-      } catch (_) { /* ignore parse error */ }
-      showError(msg);
-    } catch (err) {
-      showError('Network error. Is the server running?');
+      showError(data.error || 'Invalid username or password.');
+
+    } catch (error) {
+      showError('Network error. Please make sure the server is running.');
     } finally {
       btn.disabled = false;
       btn.textContent = 'Sign In';
