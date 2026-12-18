@@ -1,15 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b12">
+
+  <meta name="description" content="Yalewlet Tsega - Software Engineering student and Full-Stack Developer. Explore my projects, skills and experience.">
+
+  <title>Yalewlet Tsega | Full-Stack Developer</title>
+
+  <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
+
+  <!-- NAVIGATION -->
   <header class="nav">
-    <a class="logo" href="/">My Portfolio</a>
-    <nav>
+    <a class="logo" href="#hero">
+      Portfolio<span>.</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <nav id="main-nav">
       <a href="#hero">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -18,40 +39,334 @@
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      aria-label="Toggle theme"
+    >
+      🌙
+    </button>
   </header>
 
-  <section id="hero" class="hero">
-    <img id="hero-avatar" class="hero-avatar" src="" alt="" hidden />
-    <h1 id="hero-title">Loading&hellip;</h1>
-    <p id="hero-subtitle"></p>
-    <div id="social-links" class="social-links"></div>
-  </section>
 
-  <section id="about" class="section"><h2>About</h2><p id="about-text"></p></section>
-  <section id="skills" class="section"><h2>Skills</h2><ul id="skills-list" class="skills-list"></ul></section>
-  <section id="experience" class="section"><h2>Experience</h2><div id="experience-list" class="timeline"></div></section>
-  <section id="education" class="section"><h2>Education</h2><div id="education-list" class="timeline"></div></section>
-  <section id="projects" class="section"><h2>Projects</h2><div id="projects-list" class="project-grid"><p class="empty">Loading&hellip;</p></div></section>
+  <!-- MAIN CONTENT -->
+  <main>
 
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <p id="contact-text"></p>
-    <form id="contact-form" class="contact-form" novalidate>
-      <label for="c-name">Your name</label>
-      <input id="c-name" type="text" required />
-      <label for="c-email">Your email</label>
-      <input id="c-email" type="email" required />
-      <label for="c-message">Message</label>
-      <textarea id="c-message" rows="4" required></textarea>
-      <button type="submit" id="contact-submit">Send message</button>
-      <p id="contact-status" class="status" role="status"></p>
-    </form>
-  </section>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
 
-  <footer class="footer"><p>&copy; 2026 My Portfolio.</p></footer>
+      <div class="hero-content">
 
+        <span class="eyebrow">
+          <span class="status-dot"></span>
+          AVAILABLE FOR OPPORTUNITIES
+        </span>
+
+        <p class="hero-intro">
+          Hello, I'm
+        </p>
+
+        <h1 id="hero-title">
+          Loading...
+        </h1>
+
+        <h2 class="hero-role" id="hero-subtitle">
+          Full-Stack Developer
+        </h2>
+
+        <p class="hero-description">
+          I create modern, responsive and user-friendly digital
+          experiences through creative design and technology.
+        </p>
+
+        <!-- HERO BUTTONS -->
+        <div class="hero-actions">
+
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work ↗
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Let's Talk
+          </a>
+
+          <!-- DOWNLOAD CV BUTTON -->
+          <a
+            href="/Yalewlet_Tsega_CV.pdf"
+            class="btn btn-primary"
+            download="Yalewlet_Tsega_CV.pdf"
+          >
+            Download CV ↓
+          </a>
+
+        </div>
+
+        <div
+          id="social-links"
+          class="social-links"
+        ></div>
+
+      </div>
+
+
+      <!-- PROFILE PHOTO -->
+      <div class="hero-visual">
+
+        <div class="visual-glow"></div>
+
+        <div class="profile-frame">
+
+          <img
+            id="hero-avatar"
+            class="hero-avatar"
+            src=""
+            alt="Yalewlet Tsega - Full-Stack Developer"
+            hidden
+          >
+
+        </div>
+
+        <div class="floating-label">
+          <span>✦</span>
+          Full-Stack Developer
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          GET TO KNOW ME
+        </span>
+
+        <h2>
+          About <span>Me</span>
+        </h2>
+
+      </div>
+
+      <div class="about-card">
+
+        <p id="about-text">
+          Loading about information...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          MY EXPERTISE
+        </span>
+
+        <h2>
+          Skills & <span>Technologies</span>
+        </h2>
+
+      </div>
+
+      <ul
+        id="skills-list"
+        class="skills-list"
+      ></ul>
+
+    </section>
+
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          MY JOURNEY
+        </span>
+
+        <h2>
+          Work <span>Experience</span>
+        </h2>
+
+      </div>
+
+      <div
+        id="experience-list"
+        class="timeline"
+      ></div>
+
+    </section>
+
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          MY BACKGROUND
+        </span>
+
+        <h2>
+          Education & <span>Learning</span>
+        </h2>
+
+      </div>
+
+      <div
+        id="education-list"
+        class="timeline"
+      ></div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          SELECTED WORK
+        </span>
+
+        <h2>
+          Featured <span>Projects</span>
+        </h2>
+
+        <p>
+          Some of the projects I've built and worked on.
+        </p>
+
+      </div>
+
+      <div
+        id="projects-list"
+        class="project-grid"
+      >
+
+        <p class="empty">
+          Loading projects...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          GET IN TOUCH
+        </span>
+
+        <h2>
+          Let's Build Something <span>Great</span>
+        </h2>
+
+        <p id="contact-text">
+          Have a project or opportunity? Let's talk.
+        </p>
+
+      </div>
+
+
+      <!-- CONTACT FORM -->
+      <form
+        id="contact-form"
+        class="contact-form"
+        novalidate
+      >
+
+        <label for="c-name">
+          Your name
+        </label>
+
+        <input
+          id="c-name"
+          type="text"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="c-email">
+          Your email
+        </label>
+
+        <input
+          id="c-email"
+          type="email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="c-message">
+          Your message
+        </label>
+
+        <textarea
+          id="c-message"
+          rows="5"
+          placeholder="Tell me about your project..."
+          required
+        ></textarea>
+
+        <button
+          type="submit"
+          id="contact-submit"
+          class="btn btn-primary"
+        >
+          Send Message ↗
+        </button>
+
+        <p
+          id="contact-status"
+          class="status"
+          role="status"
+        ></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <a class="logo" href="#hero">
+      Portfolio<span>.</span>
+    </a>
+
+    <p>
+      © 2026 Yalewlet Tsega. All rights reserved.
+    </p>
+
+    <a href="#hero">
+      Back to top ↑
+    </a>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
   <script src="/js/projects.js"></script>
   <script src="/js/main.js"></script>
+
 </body>
 </html>
-
